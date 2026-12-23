@@ -3,27 +3,26 @@ name: Build Yaumiyah iOS
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [ "main" ]
+    paths:
+      - "YaumiyahIOS/**"
+      - "project.yml"
+      - ".github/workflows/ios-build.yml"
 
 jobs:
   build-ios:
     runs-on: macos-15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Install xcodegen
         run: brew install xcodegen
-
       - name: Generate Xcode project
         run: xcodegen generate
-
       - name: Build for iOS Simulator
         run: |
           xcodebuild \
             -project YaumiyahIOS.xcodeproj \
             -scheme YaumiyahIOS \
-            -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build
