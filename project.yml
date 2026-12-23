@@ -1,0 +1,17 @@
+name: YaumiyahIOS
+options:
+  bundleIdPrefix: id.pkskabtangerang.yaumiyah
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  YaumiyahIOS:
+    type: application
+    platform: iOS
+    sources:
+      - YaumiyahIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.pkskabtangerang.yaumiyah.ios
+        INFOPLIST_KEY_CFBundleDisplayName: Yaumiyah
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
