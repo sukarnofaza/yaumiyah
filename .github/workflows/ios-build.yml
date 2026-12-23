@@ -15,16 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify commit & Info.plist
-        run: |
-          git rev-parse --short HEAD
-          ls -la YaumiyahIOS/Info.plist project.yml
-
       - name: Install xcodegen
         run: brew install xcodegen
 
       - name: Generate Xcode project
-        run: xcodegen generate --spec project.yml
+        run: |
+          rm -rf YaumiyahIOS.xcodeproj build
+          xcodegen generate --spec project.yml
 
       - name: Build for iOS Simulator
         run: |
