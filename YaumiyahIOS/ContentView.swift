@@ -35,7 +35,7 @@ struct ContentView: View {
                     }
                 }
 
-                if let errorMessage, !isLoading {
+                if let errorMessage = errorMessage, !isLoading {
                     VStack(spacing: 14) {
                         Image(systemName: "wifi.exclamationmark")
                             .font(.system(size: 40))
