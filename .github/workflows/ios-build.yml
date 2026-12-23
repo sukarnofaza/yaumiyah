@@ -15,11 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check Xcode & SDK
+      - name: Verify commit & Info.plist
         run: |
-          xcode-select -p
-          xcodebuild -version
-          xcrun --show-sdk-path --sdk iphonesimulator || true
+          git rev-parse --short HEAD
+          ls -la YaumiyahIOS/Info.plist project.yml
 
       - name: Install xcodegen
         run: brew install xcodegen
@@ -27,12 +26,10 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate --spec project.yml
 
-      - name: Inspect project & schemes
-        run: xcodebuild -list -project YaumiyahIOS.xcodeproj
-
       - name: Build for iOS Simulator
         run: |
           set -o pipefail
+          mkdir -p build
           xcodebuild \
             -project YaumiyahIOS.xcodeproj \
             -scheme YaumiyahIOS \
@@ -43,4 +40,4 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             VALIDATE_PRODUCT=NO \
-            build | tee build/xcodebuild.log
+            build 2>&1 | tee build/xcodebuild.log
